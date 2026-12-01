@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wolf/profile",
+  "version": "1.0.0",
+  "title": "Wolf Profil",
+  "category": "widgets",
+  "icon": "admin-users",
+  "description": "Espace profil de l'utilisateur connecte : affiche les sections fournies par les plugins Wolf.",
+  "textdomain": "wolf-profile",
+  "supports": {
+    "html": false,
+    "align": ["wide", "full"]
+  },
+  "attributes": {
+    "loginMessage": {
+      "type": "string",
+      "default": "Connectez-vous pour acceder a votre espace."
+    },
+    "emptyMessage": {
+      "type": "string",
+      "default": "Aucune information a afficher pour le moment."
+    }
+  },
+  "editorScript": "file:./assets/editor.js",
+  "render": "file:./render.php",
+  "style": "file:./assets/style.css"
+}
