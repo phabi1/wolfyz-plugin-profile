@@ -18,6 +18,27 @@ function wolf_profile_register_block(): void
 add_action('init', 'wolf_profile_register_block');
 
 /**
+ * The profile page is only for signed-in users: a visitor opening a page that
+ * shows the profile block is sent to the login page, then back to it.
+ */
+function wolf_profile_require_login(): void
+{
+    if (is_user_logged_in() || ! is_singular()) {
+        return;
+    }
+
+    $postId = (int) get_queried_object_id();
+    if ($postId <= 0 || ! has_block('wolf/profile', $postId)) {
+        return;
+    }
+
+    nocache_headers();
+    wp_safe_redirect(wp_login_url((string) get_permalink($postId)));
+    exit;
+}
+add_action('template_redirect', 'wolf_profile_require_login');
+
+/**
  * Sections to show on the profile page of a user.
  *
  * Other plugins add theirs with the wolf_profile_blocks filter, keyed by a
