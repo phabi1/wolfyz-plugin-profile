@@ -1,0 +1,31 @@
+/* Vertical tab fixed on the edge of the screen, vertically centered */
+.wolf-profile-button {
+  position: fixed;
+  top: 50%;
+  z-index: 1000;
+  writing-mode: vertical-rl;
+  padding: 1rem 0.6rem;
+  white-space: nowrap;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.wolf-profile-button--right {
+  right: 0;
+  transform: translateY(-50%);
+  border-radius: 8px 0 0 8px;
+}
+
+/* On the left, read from bottom to top */
+.wolf-profile-button--left {
+  left: 0;
+  transform: translateY(-50%) rotate(180deg);
+  border-radius: 8px 0 0 8px;
+}
+
+/* In the editor: shown in place, not over the editing area */
+.wolf-profile-button.is-editor-preview {
+  position: static;
+  display: inline-block;
+  transform: none;
+}
