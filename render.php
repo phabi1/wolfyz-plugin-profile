@@ -44,4 +44,10 @@ $sections = wolf_profile_get_sections(wp_get_current_user());
             </div>
         <?php endforeach; ?>
     <?php endif; ?>
+    <div class="wolf-profile-actions">
+        <?php // Signs out of the auth server too (wolf-auth), then back to the home page ?>
+        <a class="wolf-profile-logout wp-element-button" href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>">
+            <?php esc_html_e('Se déconnecter', 'wolf-profile'); ?>
+        </a>
+    </div>
 </section>
