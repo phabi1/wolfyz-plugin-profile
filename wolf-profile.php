@@ -14,8 +14,38 @@ if (! defined('ABSPATH')) {
 function wolf_profile_register_block(): void
 {
     register_block_type(__DIR__ . '/block.json');
+    register_block_type(__DIR__ . '/profile-button/block.json');
 }
 add_action('init', 'wolf_profile_register_block');
+
+/**
+ * Id of the profile page: the first published page showing the wolf/profile
+ * block, or null. Cached until a page changes, since the "Mon espace" button
+ * asks for it on every page of the site.
+ */
+function wolf_profile_page_id(): ?int
+{
+    $cached = get_transient('wolf_profile_page_id');
+    if ($cached === false) {
+        global $wpdb;
+        $cached = (int) $wpdb->get_var($wpdb->prepare(
+            "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_content LIKE %s ORDER BY menu_order, ID LIMIT 1",
+            '%' . $wpdb->esc_like('<!-- wp:wolf/profile ') . '%'
+        ));
+        set_transient('wolf_profile_page_id', $cached, DAY_IN_SECONDS);
+    }
+
+    return (int) $cached > 0 ? (int) $cached : null;
+}
+
+function wolf_profile_forget_page_id(int $postId): void
+{
+    if (get_post_type($postId) === 'page') {
+        delete_transient('wolf_profile_page_id');
+    }
+}
+add_action('save_post', 'wolf_profile_forget_page_id');
+add_action('deleted_post', 'wolf_profile_forget_page_id');
 
 /**
  * The profile page is only for signed-in users: a visitor opening a page that
