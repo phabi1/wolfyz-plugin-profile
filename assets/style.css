@@ -17,3 +17,8 @@
 .wolf-profile-section-content > :last-child {
   margin-bottom: 0;
 }
+
+.wolf-profile-actions {
+  display: flex;
+  justify-content: flex-end;
+}
